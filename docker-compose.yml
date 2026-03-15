@@ -1,0 +1,15 @@
+services:
+  sentinel-mlops:
+    build: .
+    container_name: sentinel-mlops
+    ports:
+      - "8000:8000"   # FastAPI
+      - "8050:8050"   # Dashboard
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+    environment:
+      - NUM_TRAINING_SAMPLES=10000
+      - FRAUD_RATIO=0.035
+      - F1_ALERT_THRESHOLD=0.85
+    restart: unless-stopped
